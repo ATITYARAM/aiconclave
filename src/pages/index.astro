@@ -57,15 +57,14 @@ const highlights = [
           </div>
 
           <div class="hero-main">
-            <div class="logo-stage" aria-label="Institutional identity cards">
-              <div class="logo-backplate"></div>
+            <div class="logo-stage" aria-label="Two rotating institutional identity cards">
               <div class="logo-card logo-panel name-placeholder-card is-active" data-logo-card aria-hidden="false">
-                <span class="placeholder-kicker">HOST INSTITUTION</span>
-                <strong>Kongu Engineering College</strong>
-                <span class="placeholder-caption">Institutional identity card</span>
+                <span class="placeholder-kicker">INSTITUTIONAL IDENTITY</span>
+                <strong>[Institution Name]</strong>
+                <span class="placeholder-caption">Logo and name to be added</span>
               </div>
-              <div class="logo-card logo-panel name-placeholder-card" data-logo-card aria-hidden="true">
-                <span class="placeholder-kicker">INSTITUTIONAL PARTNER</span>
+              <div class="logo-card logo-panel name-placeholder-card" data-logo-card aria-hidden="false">
+                <span class="placeholder-kicker">INSTITUTIONAL IDENTITY</span>
                 <strong>[Institution Name]</strong>
                 <span class="placeholder-caption">Logo and name to be added</span>
               </div>
@@ -283,10 +282,10 @@ const highlights = [
 .hero-meta>i{height:28px;width:1px;background:rgba(33,54,104,.42)}
 .hero-main{display:grid;grid-template-columns:minmax(350px,.78fr) minmax(0,1.7fr);gap:66px;align-items:center;margin:auto 0 0;padding:82px 0 30px}
 .logo-stage{position:relative;width:min(100%,475px);aspect-ratio:1.48;display:flex;align-items:center;justify-content:center;margin:0 auto 0 10px}
-.logo-backplate{position:absolute;inset:5% 4% 4% 7%;border:1px solid rgba(255,255,255,.48);border-radius:38px;background:linear-gradient(145deg,rgba(153,184,255,.36),rgba(169,148,255,.42));transform:rotate(5deg);box-shadow:0 22px 55px rgba(64,93,174,.13)}
-.logo-panel{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:30px 22px;border:1px solid rgba(255,255,255,.92);border-radius:39px;background:rgba(255,255,255,.79);backdrop-filter:blur(18px);box-shadow:0 25px 65px rgba(42,68,135,.16),inset 0 1px 0 rgba(255,255,255,.95);transform:rotate(-7deg) scale(.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,transform .65s ease,visibility .65s ease,box-shadow .35s ease}
-.logo-panel.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:rotate(-7deg) scale(1)}
-.logo-stage:hover .logo-panel.is-active{transform:rotate(-4deg) translateY(-4px);box-shadow:0 32px 75px rgba(42,68,135,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+.logo-panel{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:30px 22px;border:1px solid rgba(255,255,255,.92);border-radius:39px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);box-shadow:0 25px 65px rgba(42,68,135,.16),inset 0 1px 0 rgba(255,255,255,.95);transform:translate(15px,-3px) rotate(5deg) scale(.94);z-index:1;transition:transform .7s cubic-bezier(.2,.75,.25,1),box-shadow .7s ease,background .7s ease}
+.logo-panel.is-active{transform:translate(0,0) rotate(-7deg) scale(1);z-index:2;background:rgba(255,255,255,.88);box-shadow:0 25px 65px rgba(42,68,135,.16),inset 0 1px 0 rgba(255,255,255,.95)}
+.logo-stage:hover .logo-panel.is-active{transform:translate(0,-4px) rotate(-4deg) scale(1);box-shadow:0 32px 75px rgba(42,68,135,.20),inset 0 1px 0 rgba(255,255,255,.95)}
+.logo-panel:not(.is-active){background:linear-gradient(145deg,rgba(153,184,255,.82),rgba(169,148,255,.88));border-color:rgba(255,255,255,.72);box-shadow:0 22px 55px rgba(64,93,174,.18)}
 .logo-panel img{display:block;width:100%;height:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(39,62,117,.08))}
 .name-placeholder-card{flex-direction:column;gap:13px;text-align:center;color:#142044}
 .placeholder-kicker{color:#326bd0;font-size:12px;font-weight:850;letter-spacing:.18em}
@@ -391,7 +390,6 @@ const highlights = [
   .hero-main{grid-template-columns:1fr;gap:33px;padding:48px 0 15px;margin:0}
   .logo-stage{width:min(74%,335px);margin:0 auto;aspect-ratio:1.65}
   .logo-panel{padding:18px;border-radius:25px}.logo-panel img{max-height:155px}
-  .logo-backplate{border-radius:25px}
   .hero-copy{width:100%}
   .kicker{gap:10px;margin-bottom:22px;font-size:10px;letter-spacing:.13em}
   .kicker span{width:23px;flex:0 0 23px}

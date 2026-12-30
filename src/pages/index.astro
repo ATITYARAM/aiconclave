@@ -63,10 +63,11 @@ const highlights = [
                 <strong>[Institution Name]</strong>
                 <span class="placeholder-caption">Logo and name to be added</span>
               </div>
-              <div class="logo-card logo-panel name-placeholder-card" data-logo-card aria-hidden="false">
-                <span class="placeholder-kicker">INSTITUTIONAL IDENTITY</span>
-                <strong>[Institution Name]</strong>
-                <span class="placeholder-caption">Logo and name to be added</span>
+              <div class="logo-card logo-panel register-card" data-logo-card aria-hidden="true">
+                <span class="placeholder-kicker">HPC INNOVATION CONCLAVE 2027</span>
+                <strong>Ready to build with HPC?</strong>
+                <span class="placeholder-caption">Join the conclave. Choose your track.</span>
+                <button class="register-button" id="register-open" type="button">Register Now <span aria-hidden="true">↗</span></button>
               </div>
             </div>
 
@@ -169,14 +170,6 @@ const highlights = [
         <p>Explore the programme and choose your participation track.</p>
       </section>
     </main>
-
-    <div class="registration-bar">
-      <div>
-        <span>HPC INNOVATION CONCLAVE 2027</span>
-        <strong>Choose your track</strong>
-      </div>
-      <button class="register-button" id="register-open" type="button">Register <span>↗</span></button>
-    </div>
 
     <div class="rules-modal" id="rules-modal" aria-hidden="true">
       <div class="rules-backdrop" data-rules-close></div>
@@ -291,6 +284,12 @@ const highlights = [
 .placeholder-kicker{color:#326bd0;font-size:12px;font-weight:850;letter-spacing:.18em}
 .name-placeholder-card strong{font-size:clamp(26px,3vw,43px);line-height:1.1;letter-spacing:-.05em}
 .placeholder-caption{color:#71809a;font-size:13px;font-weight:600;letter-spacing:.02em}
+.register-card{gap:12px}
+.register-card .placeholder-kicker{color:#326bd0}
+.register-card strong{max-width:360px}
+.register-card .placeholder-caption{margin-bottom:5px}
+.register-card .register-button{margin-top:5px;min-width:170px;padding:14px 20px;font-size:15px}
+.register-card .register-button span{font-size:18px}
 .hero-copy{min-width:0;max-width:1000px}
 .kicker{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 43px;color:#4931a9;font-size:clamp(13px,1.25vw,19px);font-weight:850;letter-spacing:.23em;text-align:center;white-space:nowrap}
 .kicker span{display:block;width:clamp(35px,4vw,70px);height:2px;background:linear-gradient(90deg,#2679e9,#6945d7)}
@@ -398,10 +397,7 @@ const highlights = [
   .hero-pill{margin:23px auto 0;padding:10px 13px;gap:clamp(9px,3vw,18px);font-size:9px;letter-spacing:.1em}
   .hero-pill b{width:6px;height:6px;flex-basis:6px}
   .hero-ribbons{height:130px;bottom:-8px}
-  .registration-bar{bottom:10px;width:calc(100% - 20px);min-height:76px;padding:10px 11px 10px 15px;border-radius:17px;gap:10px}
-  .registration-bar span:first-child{font-size:9px;letter-spacing:.08em}
-  .registration-bar strong{font-size:14px}
-  .register-button{min-width:116px;padding:13px 13px;gap:10px;border-radius:11px;font-size:13px}
+  .register-card .register-button{min-width:150px;padding:12px 17px;font-size:13px;border-radius:11px}
   .statement,.highlights,.tracks,.event-plan{width:calc(100% - 34px)}
   .statement{padding:85px 0 80px}
   .statement-grid{grid-template-columns:1fr;gap:30px}
@@ -417,7 +413,7 @@ const highlights = [
   .hero{min-height:990px}.hero-inner{min-height:990px;padding-top:95px}
   .logo-stage{width:82%}.hero h1{font-size:48px}
   .hero-pill{gap:8px;padding:9px 10px;font-size:8px}
-  .registration-bar strong{font-size:12px}.register-button{min-width:103px;padding:12px 10px}
+  .register-card .register-button{min-width:140px;padding:11px 14px;font-size:12px}
 }
 @media(max-width:360px){
   .hero-inner{width:calc(100% - 28px)}

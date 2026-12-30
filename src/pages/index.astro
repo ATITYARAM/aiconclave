@@ -57,17 +57,12 @@ const highlights = [
           </div>
 
           <div class="hero-main">
-            <div class="logo-stage" aria-label="Two rotating institutional identity cards">
+            <div class="logo-stage" aria-label="Registration card. Hover or focus to reveal Register">
               <div class="logo-card logo-panel name-placeholder-card is-active" data-logo-card aria-hidden="false">
-                <span class="placeholder-kicker">INSTITUTIONAL IDENTITY</span>
-                <strong>[Institution Name]</strong>
-                <span class="placeholder-caption">Logo and name to be added</span>
+                <strong>Click Here for registration</strong>
               </div>
               <div class="logo-card logo-panel register-card" data-logo-card aria-hidden="true">
-                <span class="placeholder-kicker">HPC INNOVATION CONCLAVE 2027</span>
-                <strong>Ready to build with HPC?</strong>
-                <span class="placeholder-caption">Join the conclave. Choose your track.</span>
-                <button class="register-button" id="register-open" type="button">Register Now <span aria-hidden="true">↗</span></button>
+                <button class="register-button" id="register-open" type="button">Register</button>
               </div>
             </div>
 
@@ -195,17 +190,21 @@ const highlights = [
     </div>
 
     <script>
+      const logoStage = document.querySelector('.logo-stage');
       const identityCards = Array.from(document.querySelectorAll('[data-logo-card]'));
-      if (identityCards.length > 1) {
-        let activeIdentityCard = 0;
-        window.setInterval(() => {
-          identityCards[activeIdentityCard].classList.remove('is-active');
-          identityCards[activeIdentityCard].setAttribute('aria-hidden', 'true');
-          activeIdentityCard = (activeIdentityCard + 1) % identityCards.length;
-          identityCards[activeIdentityCard].classList.add('is-active');
-          identityCards[activeIdentityCard].setAttribute('aria-hidden', 'false');
-        }, 7000);
-      }
+      const showRegisterCard = (show) => {
+        if (identityCards.length !== 2) return;
+        identityCards[0].classList.toggle('is-active', !show);
+        identityCards[1].classList.toggle('is-active', show);
+        identityCards[0].setAttribute('aria-hidden', String(show));
+        identityCards[1].setAttribute('aria-hidden', String(!show));
+      };
+      logoStage?.addEventListener('pointerenter', () => showRegisterCard(true));
+      logoStage?.addEventListener('pointerleave', () => showRegisterCard(false));
+      logoStage?.addEventListener('focusin', () => showRegisterCard(true));
+      logoStage?.addEventListener('focusout', (event) => {
+        if (!logoStage.contains(event.relatedTarget)) showRegisterCard(false);
+      });
 
       const modal = document.getElementById('rules-modal');
       const openButton = document.getElementById('register-open');
@@ -281,15 +280,9 @@ const highlights = [
 .logo-panel:not(.is-active){background:linear-gradient(145deg,rgba(153,184,255,.82),rgba(169,148,255,.88));border-color:rgba(255,255,255,.72);box-shadow:0 22px 55px rgba(64,93,174,.18)}
 .logo-panel img{display:block;width:100%;height:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(39,62,117,.08))}
 .name-placeholder-card{flex-direction:column;gap:13px;text-align:center;color:#142044}
-.placeholder-kicker{color:#326bd0;font-size:12px;font-weight:850;letter-spacing:.18em}
-.name-placeholder-card strong{font-size:clamp(26px,3vw,43px);line-height:1.1;letter-spacing:-.05em}
-.placeholder-caption{color:#71809a;font-size:13px;font-weight:600;letter-spacing:.02em}
-.register-card{gap:12px}
-.register-card .placeholder-kicker{color:#326bd0}
-.register-card strong{max-width:360px}
-.register-card .placeholder-caption{margin-bottom:5px}
-.register-card .register-button{margin-top:5px;min-width:170px;padding:14px 20px;font-size:15px}
-.register-card .register-button span{font-size:18px}
+.name-placeholder-card strong{max-width:360px;font-size:clamp(26px,3vw,43px);line-height:1.1;letter-spacing:-.05em}
+.register-card{justify-content:center}
+.register-card .register-button{min-width:170px;padding:16px 25px;font-size:18px}
 .hero-copy{min-width:0;max-width:1000px}
 .kicker{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 43px;color:#4931a9;font-size:clamp(13px,1.25vw,19px);font-weight:850;letter-spacing:.23em;text-align:center;white-space:nowrap}
 .kicker span{display:block;width:clamp(35px,4vw,70px);height:2px;background:linear-gradient(90deg,#2679e9,#6945d7)}
@@ -397,7 +390,8 @@ const highlights = [
   .hero-pill{margin:23px auto 0;padding:10px 13px;gap:clamp(9px,3vw,18px);font-size:9px;letter-spacing:.1em}
   .hero-pill b{width:6px;height:6px;flex-basis:6px}
   .hero-ribbons{height:130px;bottom:-8px}
-  .register-card .register-button{min-width:150px;padding:12px 17px;font-size:13px;border-radius:11px}
+  .register-card .register-button{min-width:145px;padding:13px 18px;font-size:15px;border-radius:11px}
+  .name-placeholder-card strong{font-size:clamp(23px,6vw,34px)}
   .statement,.highlights,.tracks,.event-plan{width:calc(100% - 34px)}
   .statement{padding:85px 0 80px}
   .statement-grid{grid-template-columns:1fr;gap:30px}
@@ -413,7 +407,7 @@ const highlights = [
   .hero{min-height:990px}.hero-inner{min-height:990px;padding-top:95px}
   .logo-stage{width:82%}.hero h1{font-size:48px}
   .hero-pill{gap:8px;padding:9px 10px;font-size:8px}
-  .register-card .register-button{min-width:140px;padding:11px 14px;font-size:12px}
+  .register-card .register-button{min-width:132px;padding:11px 14px;font-size:14px}
 }
 @media(max-width:360px){
   .hero-inner{width:calc(100% - 28px)}

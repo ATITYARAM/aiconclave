@@ -1,4 +1,5 @@
 ---
+import SiteNavigation from '../components/SiteNavigation.astro';
 import kecLogo from '../assets/logo/KEC Logo.webp';
 import kecBackground from '../assets/background/KEC.webp';
 
@@ -25,17 +26,7 @@ const highlights = [
     <meta name="description" content="HPC Innovation Conclave 2027 · 5–6 February 2027 at Kongu Engineering College." />
   </head>
   <body>
-    <header class="site-header">
-      <nav aria-label="Main navigation">
-        <a href="/aiconclave/announcement/">Announcement</a>
-        <a href="/aiconclave/about/">About</a>
-        <a href="/aiconclave/tracks/">Tracks</a>
-        <a href="/aiconclave/event-plan/">Event Plan</a>
-        <a href="/aiconclave/showcase/">Showcase</a>
-        <a href="/aiconclave/challenge/">Challenge</a>
-        <a href="/aiconclave/workshops/">Workshops</a>
-      </nav>
-    </header>
+    <SiteNavigation />
 
     <main>
       <section class="hero">

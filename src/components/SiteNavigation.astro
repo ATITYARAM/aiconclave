@@ -1,4 +1,6 @@
 ---
+const currentPath = Astro.url.pathname.replace(/\\/+$/, '') || '/';
+const isHome = currentPath === '/aiconclave' || currentPath === '/';
 const nav = [
   ['Announcement', '/aiconclave/announcement/'],
   ['About', '/aiconclave/about/'],
@@ -12,6 +14,13 @@ const nav = [
 <header class="site-header">
   <nav aria-label="Main navigation">
     {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+    {!isHome && (
+      <a class="home-link" href="/aiconclave/" aria-label="Go to homepage" title="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+        </svg>
+      </a>
+    )}
   </nav>
 </header>
 
@@ -20,7 +29,10 @@ const nav = [
 .site-header nav{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;gap:8px 25px}
 .site-header nav a{position:relative;color:#101a39;text-decoration:none;font-size:15px;font-weight:750;letter-spacing:-.015em;white-space:nowrap;transition:color .2s ease}
 .site-header nav a:hover,.site-header nav a[aria-current="page"]{color:#315fce}
-.site-header nav a:focus-visible{outline:3px solid #2e79e8;outline-offset:4px;border-radius:3px}
+.site-header nav a:focus-visible,.site-header .home-link:focus-visible{outline:3px solid #2e79e8;outline-offset:4px;border-radius:3px}
+.site-header nav .home-link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:30px;margin-left:2px;border-left:1px solid rgba(35,54,100,.18);padding-left:13px;color:#101a39;text-decoration:none;transition:color .2s ease}
+.site-header nav .home-link:hover{color:#315fce}
+.site-header nav .home-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:760px){
   .site-header{top:10px;width:calc(100% - 20px);max-width:none;min-height:48px;padding:10px 13px;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;border-radius:15px}
   .site-header::-webkit-scrollbar{display:none}

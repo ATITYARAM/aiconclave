@@ -90,10 +90,10 @@ const nav = [
     });
 
     document.querySelectorAll('.schedule-card').forEach((card) => {
-      const text = card.textContent.toLowerCase();
-      if (text.includes('gpu computing') || text.includes('genai & llms on hpc')) makeClickable(card, routes.workshops);
-      else if (text.includes('hpc industry innovation showcase — session i') || text.includes('showcase session ii')) makeClickable(card, routes.showcase);
-      else if (/challenge continues( non-stop)?\b/.test(text) && !text.includes('showcase')) makeClickable(card, routes.challenge);
+      const heading = card.querySelector('h3')?.textContent.trim().toLowerCase() || '';
+      if (heading === 'gpu computing & cuda' || heading === 'genai & llms on hpc') makeClickable(card, routes.workshops);
+      else if (heading === 'hpc industry innovation showcase — session i' || heading === 'showcase session ii') makeClickable(card, routes.showcase);
+      else if (heading === 'challenge continues' || heading === 'challenge continues non-stop') makeClickable(card, routes.challenge);
     });
 
     document.querySelectorAll('.programme-card').forEach((card) => {

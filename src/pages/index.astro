@@ -40,6 +40,7 @@ const highlights = [
     <main>
       <section class="hero">
         <div class="hero-inner">
+          <img class="hero-kec-logo" src={kecLogo.src} alt="Kongu Engineering College" fetchpriority="high" />
           <div class="topline">
             <span class="event-name">HPC INNOVATION CONCLAVE 2027</span>
             <div class="hero-meta">
@@ -58,8 +59,10 @@ const highlights = [
           <div class="hero-main">
             <div class="logo-stage" aria-label="Institutional identity cards">
               <div class="logo-backplate"></div>
-              <div class="logo-card logo-panel is-active" data-logo-card aria-hidden="false">
-                <img src={kecLogo.src} alt="Kongu Engineering College official logo" fetchpriority="high" />
+              <div class="logo-card logo-panel name-placeholder-card is-active" data-logo-card aria-hidden="false">
+                <span class="placeholder-kicker">HOST INSTITUTION</span>
+                <strong>Kongu Engineering College</strong>
+                <span class="placeholder-caption">Institutional identity card</span>
               </div>
               <div class="logo-card logo-panel name-placeholder-card" data-logo-card aria-hidden="true">
                 <span class="placeholder-kicker">INSTITUTIONAL PARTNER</span>
@@ -271,6 +274,7 @@ const highlights = [
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(112deg,rgba(226,238,255,.82),rgba(241,246,255,.83) 48%,rgba(244,246,255,.88)),url(${kecBackground.src});background-size:cover;background-position:center 48%;background-repeat:no-repeat;filter:saturate(.72);transform:scale(1.015)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.04) 0%,rgba(255,255,255,.08) 68%,rgba(245,247,255,.30) 100%)}
 .hero-inner{position:relative;z-index:2;width:min(1490px,calc(100% - 80px));min-height:100vh;margin:auto;padding:132px 0 160px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero-kec-logo{position:absolute;top:22px;left:0;width:150px;height:78px;object-fit:contain;object-position:left center;filter:drop-shadow(0 5px 12px rgba(31,54,102,.08))}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:28px;color:#142040;font-size:16px;font-weight:800;letter-spacing:.025em}
 .event-name{letter-spacing:.06em}
 .hero-meta{display:flex;align-items:center;gap:27px}
@@ -381,6 +385,7 @@ const highlights = [
   .site-header nav{justify-content:flex-start;flex-wrap:nowrap;gap:9px 18px;min-width:max-content}.site-header nav a{font-size:13px}
   .hero{min-height:940px}
   .hero-inner{width:calc(100% - 34px);min-height:940px;padding:100px 0 160px}
+  .hero-kec-logo{top:18px;left:0;width:112px;height:58px}
   .topline{align-items:flex-start;gap:12px;flex-direction:column;font-size:12px}
   .hero-meta{gap:17px}.meta-item{font-size:12px;gap:7px}.meta-item svg{width:18px;height:18px}.hero-meta>i{height:20px}
   .hero-main{grid-template-columns:1fr;gap:33px;padding:48px 0 15px;margin:0}

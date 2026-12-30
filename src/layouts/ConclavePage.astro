@@ -167,5 +167,69 @@ footer{width:min(1180px,calc(100% - 44px));margin:auto;border-top:1px solid #d7d
   .page-hero,.content,footer{width:min(100% - 30px,1180px)}.page-hero{padding:80px 0 70px}.page-hero h1{font-size:clamp(58px,16vw,100px)}.intro{font-size:18px}.hero-grid{background-size:32px 32px}
   .grid{grid-template-columns:1fr}.row{grid-template-columns:35px 1fr;gap:14px}.fee{grid-column:2}.content p{font-size:17px}.registration-bar{bottom:10px;width:calc(100% - 20px);padding:10px}.registration-bar>div{display:block}.registration-bar span:first-child{display:block;margin-bottom:2px}.registration-bar strong{font-size:13px}.register-button{padding:10px 13px}
 }
+@media(max-width:760px){
+  :global(html),:global(body){max-width:100%;overflow-x:hidden}
+  :global(img),:global(svg),:global(video),:global(canvas){max-width:100%}
+  :global(main),:global(section),:global(article),:global(.content){min-width:0}
+  .site-header{max-width:calc(100vw - 20px)}
+  .site-header nav{width:max-content}
+  .page-hero{padding-top:82px;padding-bottom:62px}
+  .page-hero h1{max-width:100%;font-size:clamp(48px,13vw,86px);overflow-wrap:anywhere}
+  .intro{font-size:clamp(16px,4.4vw,19px);line-height:1.6}
+  .content{padding:58px 0 105px}
+  :global(.content *){min-width:0}
+  :global(.content h2){font-size:clamp(32px,9vw,54px);overflow-wrap:anywhere}
+  :global(.content p){font-size:16px;line-height:1.7}
+  :global(.content .grid),
+  :global(.content .challenge-hero),
+  :global(.content .prize-grid),
+  :global(.content .date-grid),
+  :global(.content .programme-grid),
+  :global(.content .track-grid),
+  :global(.content .schedule),
+  :global(.content .workshop-grid),
+  :global(.content .hero-cards),
+  :global(.content .timeline),
+  :global(.content .award-cards),
+  :global(.content .day-cards){grid-template-columns:minmax(0,1fr)}
+  :global(.content .section-head),
+  :global(.content .day-intro),
+  :global(.content .day-header),
+  :global(.content .registration-copy){display:block}
+  :global(.content .section-head > p),
+  :global(.content .day-intro > p){margin-top:14px}
+  :global(.content .card),
+  :global(.content .hero-stat),
+  :global(.content .problem-panel),
+  :global(.content .rules-panel),
+  :global(.content .track-note),
+  :global(.content .parallel-note),
+  :global(.content .registration-card),
+  :global(.content .floating-card),
+  :global(.content .workshop-card){max-width:100%;padding:24px}
+  :global(.content .timeline-content){grid-template-columns:minmax(0,1fr);gap:6px}
+  :global(.content .fee-panel){grid-template-columns:minmax(0,1fr)}
+  :global(.content .fee-options){grid-template-columns:repeat(2,minmax(0,1fr))}
+  :global(.content .row){grid-template-columns:32px minmax(0,1fr);gap:12px}
+  :global(.content .row > :last-child){grid-column:2}
+  :global(.content .row h3){font-size:clamp(22px,6vw,30px)}
+  .registration-bar{max-width:calc(100vw - 20px);gap:10px}
+  .registration-bar>div{min-width:0}
+  .registration-bar span:first-child{white-space:normal;line-height:1.25}
+  footer{width:calc(100% - 30px);flex-direction:column;gap:7px;padding-bottom:20px}
+}
+@media(max-width:420px){
+  :global(.page-hero),:global(.content){width:calc(100% - 30px)}
+  .site-header{padding:10px 11px}
+  .site-header nav{gap:8px 15px}
+  .site-header nav a{font-size:12px}
+  .registration-bar{padding:9px 10px 9px 12px;border-radius:14px}
+  .registration-bar strong{font-size:12px;line-height:1.2}
+  .register-button{padding:10px 12px;font-size:12px}
+  :global(.content .fee-options){grid-template-columns:minmax(0,1fr)}
+  :global(.content .timeline-item){grid-template-columns:34px minmax(0,1fr);gap:10px}
+  :global(.content .timeline-number){width:32px;height:32px;font-size:12px}
+  :global(.content .card){padding:20px}
+}
 @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}:global(body),.site-header,.registration-bar,.register-button,.card,.card-linkable,.row,.site-header nav a::after{transition:none}.hero-grid{display:none}}
 </style>

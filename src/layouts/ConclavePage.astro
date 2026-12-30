@@ -1,14 +1,6 @@
 ---
+import SiteNavigation from '../components/SiteNavigation.astro';
 const { title, eyebrow, heading, intro } = Astro.props;
-const nav = [
-  ['Announcement', '/aiconclave/announcement/'],
-  ['About', '/aiconclave/about/'],
-  ['Tracks', '/aiconclave/tracks/'],
-  ['Event Plan', '/aiconclave/event-plan/'],
-  ['Showcase', '/aiconclave/showcase/'],
-  ['Challenge', '/aiconclave/challenge/'],
-  ['Workshops', '/aiconclave/workshops/']
-];
 ---
 <!doctype html>
 <html lang="en">
@@ -20,11 +12,7 @@ const nav = [
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-header">
-    <nav aria-label="Main navigation">
-      {nav.map(([label, href]) => <a href={href}>{label}</a>)}
-    </nav>
-  </header>
+  <SiteNavigation />
   <main id="main-content">
     <section class="page-hero">
       <div class="hero-grid" aria-hidden="true"></div>

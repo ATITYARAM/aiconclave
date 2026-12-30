@@ -1,5 +1,5 @@
 ---
-const currentPath = Astro.url.pathname.replace(/\\/+$/, '') || '/';
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const isHome = currentPath === '/aiconclave' || currentPath === '/';
 const nav = [
   ['Announcement', '/aiconclave/announcement/'],

@@ -37,6 +37,17 @@ Deno.serve(async (req) => {
     if (!fullName || !email || !mobile || !institution || !participantType || !track) return json({ error: "Required registration details are missing" }, 400);
     if (!/^\S+@\S+\.\S+$/.test(email)) return json({ error: "Invalid email address" }, 400);
     if (!/^\d{10}$/.test(mobile)) return json({ error: "Invalid mobile number" }, 400);
+    const allowedParticipantTypes = ["student", "faculty", "researcher", "industry professional", "startup / founder", "other"];
+    if (!allowedParticipantTypes.includes(participantType.toLowerCase())) return json({ error: "Invalid participant type" }, 400);
+    if (track === "showcase") {
+      const normalizedInstitution = institution.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const isKec = normalizedInstitution === "kec" || normalizedInstitution.includes("konguengineeringcollege");
+      if (!isKec || !["student", "faculty"].includes(participantType.toLowerCase())) {
+        return json({ error: "The HPC Industry Innovation Showcase is open only to Kongu Engineering College students and faculty" }, 403);
+      }
+    }
+    if (track === "workshops" && !workshopOption) return json({ error: "Select one or both workshops" }, 400);
+    if (track !== "workshops" && workshopOption) return json({ error: "Workshop selection is valid only for the Workshops track" }, 400);
     if (track === "challenge" && (!challengeTeamName || challengeTeamName.length < 2)) return json({ error: "Challenge team name is required" }, 400);
 
     const amount = calculateAmount(track, workshopOption);

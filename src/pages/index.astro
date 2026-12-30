@@ -287,10 +287,12 @@ const highlights = [
 .logo-stage:hover .logo-panel.is-active{transform:translate(0,-4px) rotate(-4deg) scale(1);box-shadow:0 32px 75px rgba(42,68,135,.20),inset 0 1px 0 rgba(255,255,255,.95)}
 .logo-panel:not(.is-active){background:linear-gradient(145deg,rgba(153,184,255,.82),rgba(169,148,255,.88));border-color:rgba(255,255,255,.72);box-shadow:0 22px 55px rgba(64,93,174,.18)}
 .logo-panel img{display:block;width:100%;height:100%;max-height:220px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(39,62,117,.08))}
-.name-placeholder-card{flex-direction:column;gap:13px;text-align:center;color:#142044}
+.logo-panel.name-placeholder-card{flex-direction:column;gap:16px;text-align:center;color:#142044;background:linear-gradient(145deg,#ffffff 0%,#edf3ff 100%);border:1px solid rgba(255,255,255,.96);box-shadow:0 25px 65px rgba(42,68,135,.16),inset 0 1px 0 rgba(255,255,255,.98)}
 .name-placeholder-card strong{max-width:360px;font-size:clamp(26px,3vw,43px);line-height:1.1;letter-spacing:-.05em}
-.register-card{justify-content:center;appearance:none;font-family:inherit;color:inherit;cursor:pointer}
-.register-card .register-button{min-width:170px;padding:16px 25px;font-size:18px}
+.logo-panel.register-card{justify-content:center;appearance:none;font-family:inherit;color:#fff;cursor:pointer;text-align:center;background:linear-gradient(135deg,#086bd7 0%,#3e58df 52%,#793bd0 100%);border:1px solid rgba(255,255,255,.62);box-shadow:0 25px 65px rgba(49,75,174,.24),inset 0 1px 0 rgba(255,255,255,.3)}
+.logo-panel.register-card.is-active{background:linear-gradient(135deg,#086bd7 0%,#3e58df 52%,#793bd0 100%);box-shadow:0 30px 75px rgba(49,75,174,.30),inset 0 1px 0 rgba(255,255,255,.3)}
+.register-card .register-button{display:inline-flex;align-items:center;justify-content:center;min-width:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;font-size:clamp(34px,4vw,54px);font-weight:850;letter-spacing:-.055em;box-shadow:none;pointer-events:none}
+.register-card:hover .register-button{transform:none;box-shadow:none}
 .hero-copy{min-width:0;max-width:1000px}
 .kicker{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 0 43px;color:#4931a9;font-size:clamp(13px,1.25vw,19px);font-weight:850;letter-spacing:.23em;text-align:center;white-space:nowrap}
 .kicker span{display:block;width:clamp(35px,4vw,70px);height:2px;background:linear-gradient(90deg,#2679e9,#6945d7)}
@@ -398,7 +400,7 @@ const highlights = [
   .hero-pill{margin:23px auto 0;padding:10px 13px;gap:clamp(9px,3vw,18px);font-size:9px;letter-spacing:.1em}
   .hero-pill b{width:6px;height:6px;flex-basis:6px}
   .hero-ribbons{height:130px;bottom:-8px}
-  .register-card .register-button{min-width:145px;padding:13px 18px;font-size:15px;border-radius:11px}
+  .register-card .register-button{min-width:0;padding:0;font-size:clamp(30px,8vw,42px);border-radius:0}
   .name-placeholder-card strong{font-size:clamp(23px,6vw,34px)}
   .statement,.highlights,.tracks,.event-plan{width:calc(100% - 34px)}
   .statement{padding:85px 0 80px}
@@ -415,7 +417,7 @@ const highlights = [
   .hero{min-height:990px}.hero-inner{min-height:990px;padding-top:95px}
   .logo-stage{width:82%}.hero h1{font-size:48px}
   .hero-pill{gap:8px;padding:9px 10px;font-size:8px}
-  .register-card .register-button{min-width:132px;padding:11px 14px;font-size:14px}
+  .register-card .register-button{min-width:0;padding:0;font-size:30px}
 }
 @media(max-width:360px){
   .hero-inner{width:calc(100% - 28px)}
